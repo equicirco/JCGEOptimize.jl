@@ -1,12 +1,13 @@
 # Usage
 
-## Load the development package
+## Installation
 
-From a local checkout:
+Install and load the registered package in your Julia project environment:
 
-```sh
-julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=. -e 'using JCGEOptimize'
+```julia
+using Pkg
+Pkg.add("JCGEOptimize")
+using JCGEOptimize
 ```
 
 ## Define a search problem
@@ -37,9 +38,11 @@ candidates; the default propagates them.
 
 ## Use Metaheuristics.jl
 
-In an environment containing both packages:
+Install Metaheuristics in the same environment to use its search algorithms:
 
 ```julia
+using Pkg
+Pkg.add("Metaheuristics")
 import Metaheuristics
 
 backend = MetaheuristicsBackend(
@@ -65,28 +68,16 @@ appropriate algorithm such as `Metaheuristics.NSGA2`. Inspect `result.pareto`;
 
 The [StandardCGE policy optimization example](https://github.com/equicirco/JCGEExamples.jl/tree/main/examples/StandardCGEPolicyOptimization)
 maximizes household utility subject to a government-revenue floor. Its separate
-development environment loads local JCGEExamples and JCGEOptimize checkouts and
-compares the heuristic result with a grid search.
+example environment uses the registered JCGEOptimize package with Differential
+Evolution to search for a feasible tax policy.
 
 ## Run package checks
 
-```sh
-julia --project=. -e 'using Pkg; Pkg.test()'
+```julia
+using Pkg
+Pkg.test("JCGEOptimize")
 ```
 
 These checks cover problem definitions, original-unit constraints, failed model
 evaluations, objective directions, nondominated results, evaluation budgets,
 seeded reproducibility, and package metadata.
-
-## Build the documentation
-
-From the repository root:
-
-```sh
-julia --project=docs -e 'using Pkg; Pkg.instantiate()'
-julia --project=docs docs/make.jl
-```
-
-The documentation environment uses the package in the current checkout. Generated
-documentation is written to `docs/build/`. CI builds and deploys it when the
-`main` branch or a version tag is pushed.

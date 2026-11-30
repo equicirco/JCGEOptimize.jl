@@ -66,9 +66,9 @@ appropriate algorithm such as `Metaheuristics.NSGA2`. Inspect `result.pareto`;
 `result.best` is `nothing` when several objectives were declared. It is also
 `nothing` when a single-objective search found no feasible candidate.
 
-The [StandardCGE policy optimization example](https://github.com/equicirco/JCGEExamples.jl/tree/main/examples/StandardCGEPolicyOptimization)
-maximizes household utility subject to a government-revenue floor. Its separate
-example environment uses the registered JCGEOptimize package with Differential
+The [StandardCGE policy optimization example](https://github.com/equicirco/JCGEExamples.jl/tree/main/models/StandardCGEPolicyOptimization)
+maximizes household utility subject to a government-revenue floor. It is included
+in JCGEExamples and uses the registered JCGEOptimize package with Differential
 Evolution to search for a feasible tax policy.
 
 ## Run package checks

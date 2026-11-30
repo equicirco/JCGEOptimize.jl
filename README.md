@@ -37,7 +37,7 @@ JCGERuntime can solve each equilibrium, and JCGEOutput can report its results.
 ## Documentation
 
 The [documentation](https://optimize.jcge.org/dev/) describes the package design,
-usage, and API. A [StandardCGE policy optimization application](https://github.com/equicirco/JCGEExamples.jl/tree/main/examples/StandardCGEPolicyOptimization)
+usage, and API. A [StandardCGE policy optimization application](https://github.com/equicirco/JCGEExamples.jl/tree/main/models/StandardCGEPolicyOptimization)
 in JCGEExamples demonstrates constrained tax optimization with Differential Evolution.
 
 ## How to cite
